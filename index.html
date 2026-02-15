@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>SOLE MATES · complete admin dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 1rem;
+        }
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #f2c94c;
+            padding-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .header h1 {
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #f2c94c;
+        }
+        .store-link {
+            background: #f2c94c;
+            color: #1a1a1a;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            border: 2px solid #c9a22c;
+            font-size: 0.9rem;
+        }
+        .store-link:hover {
+            background: #e5bb3c;
+            transform: scale(1.02);
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .section {
+            background: #2d2d2d;
+            border-radius: 30px;
+            padding: 1.5rem;
+            border: 2px solid #f2c94c;
+        }
+        .section h2 {
+            color: #f2c94c;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #f2c94c;
+            font-size: 0.95rem;
+        }
+        .aesthetic-hint {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-top: 0.3rem;
+            font-style: italic;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: #3d3d3d;
+            border: 2px solid #5a5a5a;
+            border-radius: 30px;
+            color: white;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: #f2c94c;
+            outline: none;
+        }
+        .camera-section {
+            background: #333;
+            border-radius: 25px;
+            padding: 1.2rem;
+            margin: 1.2rem 0;
+        }
+        .camera-preview {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 20px;
+            border: 4px solid #f2c94c;
+            margin: 1rem 0;
+        }
+        .btn {
+            background: #f2c94c;
+            color: #1a1a1a;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0.3rem;
+            transition: 0.2s;
+            border: 2px solid #c9a22c;
+        }
+        .btn-secondary {
+            background: #4a4a4a;
+            color: white;
+            border-color: #666;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            border-color: #a11a2a;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+            border-color: #1e7e34;
+        }
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 0.8rem;
+            margin: 1rem 0;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 0.5rem;
+        }
+        .image-preview-item {
+            position: relative;
+            aspect-ratio: 1;
+        }
+        .image-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 3px solid #f2c94c;
+        }
+        .remove-image {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            z-index: 10;
+        }
+        .discount-row {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            margin-top: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .discount-row input {
+            flex: 1;
+            min-width: 120px;
+        }
+        .unique-code {
+            background: #3d3d3d;
+            padding: 0.8rem;
+            border-radius: 30px;
+            font-family: monospace;
+            font-size: 1rem;
+            color: #f2c94c;
+            border: 2px dashed #f2c94c;
+            margin-top: 0.5rem;
+            text-align: center;
+            word-break: break-all;
+        }
+        .products-list {
+            grid-column: 1 / -1;
+            background: #2d2d2d;
+            border-radius: 30px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+        .product-item {
+            background: #3d3d3d;
+            border-radius: 25px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border-left: 8px solid #f2c94c;
+        }
+        @media (min-width: 640px) {
+            .product-item {
+                flex-direction: row;
+                align-items: center;
+                gap: 2rem;
+            }
+        }
+        .product-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 3px solid #f2c94c;
+            margin: 0 auto;
+        }
+        @media (min-width: 640px) {
+            .product-item img {
+                margin: 0;
+            }
+        }
+        .product-info {
+            flex: 1;
+            text-align: center;
+        }
+        @media (min-width: 640px) {
+            .product-info {
+                text-align: left;
+            }
+        }
+        .product-info h3 {
+            color: #f2c94c;
+            margin-bottom: 0.3rem;
+            font-size: 1.2rem;
+        }
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        .product-actions button {
+            background: none;
+            border: none;
+            color: #f2c94c;
+            font-size: 1.3rem;
+            margin: 0 0.3rem;
+            cursor: pointer;
+        }
+        .delete-btn { color: #ff6b6b !important; }
+        .badge {
+            background: #f2c94c;
+            color: #1a1a1a;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-left: 5px;
+            display: inline-block;
+        }
+        .warning {
+            color: #ffaa00;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        @media (min-width: 640px) {
+            .button-group {
+                justify-content: flex-start;
+            }
+        }
+        .coupon-list {
+            margin-top: 1rem;
+        }
+        .coupon-item {
+            background: #3d3d3d;
+            border-radius: 20px;
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .coupon-code {
+            font-family: monospace;
+            font-weight: 700;
+            color: #f2c94c;
+        }
+        .coupon-status {
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        .status-active {
+            background: #28a745;
+            color: white;
+        }
+        .status-inactive {
+            background: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="header">
+            <h1>
+                <i class="fas fa-crown"></i>
+                SOLE MATES Admin
+            </h1>
+            <a href="../index.html" class="store-link" target="_blank">
+                <i class="fas fa-store"></i> View Live Store
+            </a>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Product Upload Section -->
+            <div class="section">
+                <h2><i class="fas fa-plus-circle"></i> Add New Product</h2>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> Product Name <span style="color: #aaa; font-weight: normal;">(optional)</span></label>
+                    <input type="text" id="productName" placeholder="e.g. AIR MAX 270">
+                    <div class="aesthetic-hint">✨ Give it a catchy name that pops!</div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> Description <span style="color: #aaa; font-weight: normal;">(optional)</span></label>
+                    <textarea id="productDesc" rows="2" placeholder="Describe the style..."></textarea>
+                    <div class="aesthetic-hint">📝 Tell a story about the shoe's vibe</div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-rupee-sign"></i> Price (₹) <span style="color: #aaa; font-weight: normal;">(optional)</span></label>
+                    <input type="number" id="productPrice" placeholder="599" min="0">
+                    <div class="aesthetic-hint">💰 Set a price that turns heads</div>
+                </div>
+
+                <!-- Multiple Image Upload with Working Camera -->
+                <div class="camera-section">
+                    <label><i class="fas fa-images"></i> Product Images</label>
+                    
+                    <div class="button-group">
+                        <button class="btn btn-secondary" id="startCameraBtn">
+                            <i class="fas fa-video"></i> Open Camera
+                        </button>
+                        <button class="btn btn-secondary" id="captureBtn" style="display: none;">
+                            <i class="fas fa-camera"></i> Take Photo
+                        </button>
+                        <button class="btn btn-secondary" id="uploadFileBtn">
+                            <i class="fas fa-upload"></i> Upload Images
+                        </button>
+                        <button class="btn btn-secondary" id="stopCameraBtn" style="display: none;">
+                            <i class="fas fa-stop"></i> Stop Camera
+                        </button>
+                        <input type="file" id="fileUpload" accept="image/*" multiple style="display: none;">
+                    </div>
+
+                    <video id="cameraPreview" class="camera-preview" autoplay playsinline style="display: none;"></video>
+                    
+                    <div class="image-grid" id="imagePreviewGrid"></div>
+                    
+                    <p class="warning" id="cameraStatus"></p>
+                    <div class="aesthetic-hint">📸 Click 'Open Camera' to take live photos, then 'Take Photo' to capture</div>
+                </div>
+
+                <!-- Unique Code Display -->
+                <div class="form-group">
+                    <label><i class="fas fa-qrcode"></i> Product Code</label>
+                    <div class="unique-code" id="uniqueCodeDisplay">Auto-generated on publish</div>
+                </div>
+
+                <button class="btn" id="uploadBtn" style="width: 100%;">
+                    <i class="fas fa-cloud-upload-alt"></i> Publish to Store
+                </button>
+            </div>
+
+            <!-- Discount & Popup Controls -->
+            <div class="section">
+                <h2><i class="fas fa-percent"></i> Discounts & Offers</h2>
+                
+                <!-- Global Discount -->
+                <div class="form-group">
+                    <label><i class="fas fa-globe"></i> Global Discount</label>
+                    <div class="discount-row">
+                        <input type="number" id="globalDiscount" placeholder="Discount %" min="0" max="100">
+                        <button class="btn btn-success" id="applyGlobalDiscount">Apply</button>
+                    </div>
+                    <div class="aesthetic-hint">🎯 Apply to all products instantly</div>
+                </div>
+
+                <!-- Per Product Discount -->
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> Product Discount</label>
+                    <select id="productSelect">
+                        <option value="">Select a product</option>
+                    </select>
+                    <div class="discount-row">
+                        <input type="number" id="productDiscount" placeholder="Discount %" min="0" max="100">
+                        <input type="text" id="discountCode" placeholder="Code (e.g. SALE20)">
+                    </div>
+                    <button class="btn btn-success" id="applyProductDiscount" style="width: 100%; margin-top: 0.8rem;">Apply to Selected</button>
+                </div>
+
+                <!-- Coupon Generator -->
+                <div class="form-group">
+                    <label><i class="fas fa-ticket-alt"></i> Coupon Generator</label>
+                    <div class="discount-row">
+                        <input type="text" id="couponCodeInput" placeholder="Coupon Code (e.g. FLAT20)">
+                        <input type="number" id="couponDiscountInput" placeholder="Discount %" min="1" max="100">
+                    </div>
+                    <button class="btn btn-success" id="generateCouponBtn" style="width: 100%; margin-top: 0.5rem;">
+                        <i class="fas fa-plus-circle"></i> Generate Coupon
+                    </button>
+                    
+                    <!-- Active Coupons List -->
+                    <div class="coupon-list" id="couponList">
+                        <h4 style="color: #f2c94c; margin: 1rem 0 0.5rem;">Active Coupons</h4>
+                    </div>
+                </div>
+
+                <!-- Popup Banner Control -->
+                <div class="form-group">
+                    <label><i class="fas fa-bullhorn"></i> Live Popup Banner</label>
+                    <textarea id="popupMessage" rows="2" placeholder="🔥 FLASH SALE: 20% OFF EVERYTHING!"></textarea>
+                    <div class="button-group">
+                        <button class="btn" id="enablePopup">
+                            <i class="fas fa-check"></i> Enable
+                        </button>
+                        <button class="btn btn-danger" id="disablePopup">
+                            <i class="fas fa-times"></i> Disable
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Clear All Button -->
+                <button class="btn btn-danger" id="clearAllBtn" style="width: 100%;">
+                    <i class="fas fa-trash-alt"></i> Reset All Products
+                </button>
+            </div>
+        </div>
+
+        <!-- Products List -->
+        <div class="products-list">
+            <h2><i class="fas fa-boxes"></i> Current Products (Live)</h2>
+            <div id="productsContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const STORAGE_KEY = 'solemates_products';
+            const POPUP_KEY = 'solemates_popup';
+            const COUPONS_KEY = 'solemates_coupons';
+            
+            // Default products
+            const defaultProducts = [
+                { 
+                    id: 'SM-A1B2C3', 
+                    name: 'AIR ZOOM', 
+                    description: 'Ultraboost cushioning, perfect for running', 
+                    price: 599, 
+                    images: ['https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop'],
+                    date: new Date().toISOString(),
+                    discount: null,
+                    discountCode: null
+                },
+                { 
+                    id: 'SM-D4E5F6', 
+                    name: 'RUNNER 500', 
+                    description: 'Breathable mesh, lightweight design', 
+                    price: 449, 
+                    images: ['https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&h=400&fit=crop'],
+                    date: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+                    discount: null,
+                    discountCode: null
+                },
+                { 
+                    id: 'SM-G7H8I9', 
+                    name: 'COURT VISION', 
+                    description: 'Classic low-top, everyday style', 
+                    price: 799, 
+                    images: ['https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=400&fit=crop'],
+                    date: new Date().toISOString(),
+                    discount: null,
+                    discountCode: null
+                },
+                { 
+                    id: 'SM-J0K1L2', 
+                    name: 'TRAIL BLAZE', 
+                    description: 'Rugged grip for outdoor adventures', 
+                    price: 999, 
+                    images: ['https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=400&h=400&fit=crop'],
+                    date: new Date().toISOString(),
+                    discount: null,
+                    discountCode: null
+                },
+            ];
+
+            // Initialize storage if empty
+            if (!localStorage.getItem(STORAGE_KEY)) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultProducts));
+            }
+            if (!localStorage.getItem(COUPONS_KEY)) {
+                localStorage.setItem(COUPONS_KEY, JSON.stringify([]));
+            }
+
+            let products = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            let capturedImages = [];
+            let coupons = JSON.parse(localStorage.getItem(COUPONS_KEY));
+
+            // DOM elements
+            const video = document.getElementById('cameraPreview');
+            const startCameraBtn = document.getElementById('startCameraBtn');
+            const captureBtn = document.getElementById('captureBtn');
+            const stopCameraBtn = document.getElementById('stopCameraBtn');
+            const fileUpload = document.getElementById('fileUpload');
+            const uploadFileBtn = document.getElementById('uploadFileBtn');
+            const cameraStatus = document.getElementById('cameraStatus');
+            const imagePreviewGrid = document.getElementById('imagePreviewGrid');
+            const uploadBtn = document.getElementById('uploadBtn');
+            const productsContainer = document.getElementById('productsContainer');
+            const productSelect = document.getElementById('productSelect');
+            const uniqueCodeDisplay = document.getElementById('uniqueCodeDisplay');
+            const couponList = document.getElementById('couponList');
+            
+            let stream = null;
+
+            // Generate unique code
+            function generateUniqueCode() {
+                return 'SM-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+            }
+
+            // Update product select dropdown
+            function updateProductSelect() {
+                productSelect.innerHTML = '<option value="">Select a product</option>';
+                products.forEach(prod => {
+                    const option = document.createElement('option');
+                    option.value = prod.id;
+                    option.textContent = `${prod.name} - ₹${prod.price}${prod.discount ? ` (${prod.discount}% off)` : ''}`;
+                    productSelect.appendChild(option);
+                });
+            }
+
+            // Render coupons
+            function renderCoupons() {
+                couponList.innerHTML = '<h4 style="color: #f2c94c; margin: 1rem 0 0.5rem;">Active Coupons</h4>';
+                
+                if (coupons.length === 0) {
+                    couponList.innerHTML += '<p style="color: #666;">No coupons generated yet.</p>';
+                    return;
+                }
+                
+                coupons.forEach((coupon, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'coupon-item';
+                    div.innerHTML = `
+                        <span class="coupon-code">${coupon.code}</span>
+                        <span>${coupon.discount}% off</span>
+                        <span class="coupon-status ${coupon.active ? 'status-active' : 'status-inactive'}">
+                            ${coupon.active ? 'Active' : 'Inactive'}
+                        </span>
+                        <div>
+                            <button class="btn btn-success" style="padding: 0.3rem 1rem;" onclick="toggleCoupon(${index})">
+                                <i class="fas ${coupon.active ? 'fa-toggle-on' : 'fa-toggle-off'}"></i>
+                            </button>
+                        </div>
+                    `;
+                    couponList.appendChild(div);
+                });
+            }
+
+            // Toggle coupon status
+            window.toggleCoupon = (index) => {
+                coupons[index].active = !coupons[index].active;
+                localStorage.setItem(COUPONS_KEY, JSON.stringify(coupons));
+                renderCoupons();
+                alert(`Coupon ${coupons[index].active ? 'enabled' : 'disabled'}!`);
+            };
+
+            // Camera functions - FIXED VERSION
+            startCameraBtn.addEventListener('click', async () => {
+                try {
+                    // Request camera access
+                    stream = await navigator.mediaDevices.getUserMedia({ 
+                        video: {
+                            width: { ideal: 1280 },
+                            height: { ideal: 720 },
+                            facingMode: 'environment' // Use rear camera if available
+                        } 
+                    });
+                    
+                    // Display video stream
+                    video.srcObject = stream;
+                    video.style.display = 'block';
+                    
+                    // Update button states
+                    startCameraBtn.style.display = 'none';
+                    captureBtn.style.display = 'inline-flex';
+                    stopCameraBtn.style.display = 'inline-flex';
+                    
+                    cameraStatus.textContent = '📸 Camera is live. Click "Take Photo" to capture.';
+                } catch (err) {
+                    console.error('Camera error:', err);
+                    cameraStatus.textContent = '❌ Camera access denied. Please allow camera permissions or upload images instead.';
+                }
+            });
+
+            // Capture photo from camera
+            captureBtn.addEventListener('click', () => {
+                if (!stream || !video.videoWidth) {
+                    cameraStatus.textContent = '❌ Camera not ready. Please open camera first.';
+                    return;
+                }
+                
+                // Create canvas to capture frame
+                const canvas = document.createElement('canvas');
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                const context = canvas.getContext('2d');
+                
+                // Draw current video frame to canvas
+                context.drawImage(video, 0, 0, canvas.width, canvas.height);
+                
+                // Convert to data URL
+                const imageData = canvas.toDataURL('image/jpeg', 0.9);
+                
+                // Add to captured images
+                capturedImages.push(imageData);
+                updateImagePreview();
+                
+                cameraStatus.textContent = `✨ Photo captured! (${capturedImages.length} total)`;
+            });
+
+            // Stop camera
+            stopCameraBtn.addEventListener('click', () => {
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                    stream = null;
+                }
+                
+                video.style.display = 'none';
+                video.srcObject = null;
+                
+                startCameraBtn.style.display = 'inline-flex';
+                captureBtn.style.display = 'none';
+                stopCameraBtn.style.display = 'none';
+                
+                cameraStatus.textContent = 'Camera stopped.';
+            });
+
+            // Upload images from file
+            uploadFileBtn.addEventListener('click', () => {
+                fileUpload.click();
+            });
+
+            fileUpload.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files);
+                if (files.length === 0) return;
+                
+                let loadedCount = 0;
+                
+                files.forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        capturedImages.push(event.target.result);
+                        loadedCount++;
+                        
+                        // Update preview after all files are loaded
+                        if (loadedCount === files.length) {
+                            updateImagePreview();
+                            cameraStatus.textContent = `📸 ${files.length} image(s) uploaded! Total: ${capturedImages.length}`;
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                });
+            });
+
+            function updateImagePreview() {
+                imagePreviewGrid.innerHTML = '';
+                if (capturedImages.length === 0) {
+                    imagePreviewGrid.innerHTML = '<p style="color: #666; text-align: center; grid-column: 1/-1;">No images selected</p>';
+                    return;
+                }
+                
+                capturedImages.forEach((img, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'image-preview-item';
+                    div.innerHTML = `
+                        <img src="${img}" alt="Preview ${index + 1}">
+                        <button class="remove-image" onclick="removeImage(${index})">&times;</button>
+                    `;
+                    imagePreviewGrid.appendChild(div);
+                });
+            }
+
+            window.removeImage = (index) => {
+                capturedImages.splice(index, 1);
+                updateImagePreview();
+                cameraStatus.textContent = capturedImages.length > 0 ? 
+                    `${capturedImages.length} image(s) remaining` : 
+                    'No images selected';
+            };
+
+            // Render products list
+            function renderProducts() {
+                productsContainer.innerHTML = '';
+                if (products.length === 0) {
+                    productsContainer.innerHTML = '<p style="text-align: center; color: #666; padding: 2rem;">✨ No products yet. Add your first product above!</p>';
+                    return;
+                }
+                
+                products.forEach(prod => {
+                    const div = document.createElement('div');
+                    div.className = 'product-item';
+                    
+                    const discountedPrice = prod.discount ? Math.round(prod.price * (1 - prod.discount/100)) : prod.price;
+                    const discountBadge = prod.discount ? `<span class="badge">-${prod.discount}%</span>` : '';
+                    const codeBadge = prod.discountCode ? `<span class="badge">${prod.discountCode}</span>` : '';
+                    
+                    div.innerHTML = `
+                        <img src="${prod.images?.[0] || 'https://via.placeholder.com/100?text=Shoe'}" alt="${prod.name}" onerror="this.src='https://via.placeholder.com/100?text=Shoe'">
+                        <div class="product-info">
+                            <h3>${prod.name || 'Unnamed Product'} ${discountBadge} ${codeBadge}</h3>
+                            <p style="color: #aaa;">${prod.description?.substring(0, 50) || 'No description'}</p>
+                            <p style="font-weight: 800; color: #f2c94c;">
+                                ${prod.discount ? `<span style="text-decoration: line-through; color: #999; margin-right: 8px;">₹${prod.price}</span>` : ''}
+                                ₹${prod.price ? discountedPrice : '0'}
+                            </p>
+                            <p style="font-size: 0.7rem; color: #666;">Code: ${prod.id}</p>
+                        </div>
+                        <div class="product-actions">
+                            <button class="edit-btn" onclick="editProduct('${prod.id}')" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="delete-btn" onclick="deleteProduct('${prod.id}')" title="Delete">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    `;
+                    productsContainer.appendChild(div);
+                });
+                updateProductSelect();
+            }
+
+            // Save products to localStorage
+            function saveProducts() {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+                renderProducts();
+                window.dispatchEvent(new Event('storage'));
+            }
+
+            // Delete product
+            window.deleteProduct = (id) => {
+                if (confirm('Delete this product?')) {
+                    products = products.filter(p => p.id !== id);
+                    saveProducts();
+                }
+            };
+
+            // Edit product
+            window.editProduct = (id) => {
+                const prod = products.find(p => p.id === id);
+                if (prod) {
+                    document.getElementById('productName').value = prod.name || '';
+                    document.getElementById('productDesc').value = prod.description || '';
+                    document.getElementById('productPrice').value = prod.price || '';
+                    
+                    capturedImages = prod.images ? [...prod.images] : [];
+                    updateImagePreview();
+                    
+                    uniqueCodeDisplay.textContent = prod.id;
+                    
+                    products = products.filter(p => p.id !== id);
+                    saveProducts();
+                    
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    
+                    // Stop camera if active
+                    if (stream) {
+                        stopCameraBtn.click();
+                    }
+                }
+            };
+
+            // Upload new product
+            uploadBtn.addEventListener('click', () => {
+                const name = document.getElementById('productName').value.trim() || 'New Arrival';
+                const desc = document.getElementById('productDesc').value.trim() || 'Stylish and comfortable footwear';
+                const price = parseFloat(document.getElementById('productPrice').value) || 0;
+                
+                if (capturedImages.length === 0) {
+                    alert('Please add at least one image');
+                    return;
+                }
+
+                const uniqueCode = generateUniqueCode();
+                
+                const newProduct = {
+                    id: uniqueCode,
+                    name: name,
+                    description: desc,
+                    price: price,
+                    images: capturedImages,
+                    date: new Date().toISOString(),
+                    discount: null,
+                    discountCode: null
+                };
+
+                products.push(newProduct);
+                saveProducts();
+
+                // Clear form
+                document.getElementById('productName').value = '';
+                document.getElementById('productDesc').value = '';
+                document.getElementById('productPrice').value = '';
+                capturedImages = [];
+                updateImagePreview();
+                uniqueCodeDisplay.textContent = 'Auto-generated on publish';
+                
+                // Stop camera if active
+                if (stream) {
+                    stopCameraBtn.click();
+                }
+                
+                alert(`✅ Product published!\nCode: ${uniqueCode}`);
+            });
+
+            // Global discount
+            document.getElementById('applyGlobalDiscount').addEventListener('click', () => {
+                const discount = parseFloat(document.getElementById('globalDiscount').value);
+                if (isNaN(discount) || discount < 0 || discount > 100) {
+                    alert('Enter a valid discount (0-100)');
+                    return;
+                }
+                
+                products = products.map(p => ({
+                    ...p,
+                    discount: discount,
+                    discountCode: null
+                }));
+                saveProducts();
+                alert(`✅ Applied ${discount}% to all products!`);
+                document.getElementById('globalDiscount').value = '';
+            });
+
+            // Product-specific discount
+            document.getElementById('applyProductDiscount').addEventListener('click', () => {
+                const productId = productSelect.value;
+                const discount = parseFloat(document.getElementById('productDiscount').value);
+                const discountCode = document.getElementById('discountCode').value.trim() || null;
+                
+                if (!productId) {
+                    alert('Select a product');
+                    return;
+                }
+                
+                if (isNaN(discount) || discount < 0 || discount > 100) {
+                    alert('Enter valid discount');
+                    return;
+                }
+                
+                products = products.map(p => {
+                    if (p.id === productId) {
+                        return { ...p, discount: discount, discountCode: discountCode };
+                    }
+                    return p;
+                });
+                saveProducts();
+                
+                alert(`✅ Applied discount!`);
+                document.getElementById('productDiscount').value = '';
+                document.getElementById('discountCode').value = '';
+            });
+
+            // Generate coupon
+            document.getElementById('generateCouponBtn').addEventListener('click', () => {
+                const code = document.getElementById('couponCodeInput').value.trim().toUpperCase();
+                const discount = parseInt(document.getElementById('couponDiscountInput').value);
+                
+                if (!code) {
+                    alert('Please enter a coupon code');
+                    return;
+                }
+                if (isNaN(discount) || discount < 1 || discount > 100) {
+                    alert('Please enter a valid discount (1-100)');
+                    return;
+                }
+                
+                const newCoupon = {
+                    code: code,
+                    discount: discount,
+                    active: true
+                };
+                
+                coupons.push(newCoupon);
+                localStorage.setItem(COUPONS_KEY, JSON.stringify(coupons));
+                renderCoupons();
+                
+                document.getElementById('couponCodeInput').value = '';
+                document.getElementById('couponDiscountInput').value = '';
+                
+                alert(`✅ Coupon ${code} generated with ${discount}% discount!`);
+            });
+
+            // Popup controls
+            document.getElementById('enablePopup').addEventListener('click', () => {
+                const message = document.getElementById('popupMessage').value.trim() || '🔥 SPECIAL OFFER!';
+                const popupData = { message: message, enabled: true };
+                localStorage.setItem(POPUP_KEY, JSON.stringify(popupData));
+                alert('✅ Popup enabled!');
+                document.getElementById('popupMessage').value = '';
+            });
+
+            document.getElementById('disablePopup').addEventListener('click', () => {
+                const popupData = { message: '', enabled: false };
+                localStorage.setItem(POPUP_KEY, JSON.stringify(popupData));
+                alert('Popup disabled!');
+            });
+
+            // Clear all products
+            document.getElementById('clearAllBtn').addEventListener('click', () => {
+                if (confirm('⚠️ Delete ALL products?')) {
+                    products = [];
+                    saveProducts();
+                    alert('All products cleared!');
+                }
+            });
+
+            // Clean up camera on page unload
+            window.addEventListener('beforeunload', () => {
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                }
+            });
+
+            // Initial render
+            renderProducts();
+            renderCoupons();
+        })();
+    </script>
+</body>
+</html>
